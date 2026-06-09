@@ -1,5 +1,5 @@
 name: "Fritz! END IP-Logger"
-version: "0.1.1"
+version: "0.1.2"
 slug: "fritz_end_ip_logger"
 description: "IP Logging mit dedizierter Authentifizierung für internen und externen MQTT-Broker"
 arch:

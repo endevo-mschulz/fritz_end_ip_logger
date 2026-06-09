@@ -45,13 +45,12 @@ function createMqttClient(host, user, pass, name) {
             else msg += err.message;
             console.error(`❌ ${msg}`);
 
-            // Anti-Spam: Lock aktivieren & alte Verbindung beenden
             isLocked = true;
             client.end();
             setTimeout(() => {
                 isLocked = false;
                 connect();
-            }, 1000); // Exakt 1 Sekunde Pause
+            }, 1000); 
         });
 
         client.on('connect', () => {
@@ -86,18 +85,23 @@ async function getFritzBoxIP() {
 }
 
 async function sendNetworkInfo(client, name) {
+    if (!client.connected) return;
+    
     const nets = os.networkInterfaces();
     let internalIp = 'Nicht gefunden', mac = 'Nicht gefunden';
-    for (const name of Object.keys(nets)) {
-        for (const net of nets[name]) {
+    for (const n of Object.keys(nets)) {
+        for (const net of nets[n]) {
             if ((net.family === 'IPv4' || net.family === 4) && !net.internal && !net.address.startsWith('172.')) {
                 internalIp = net.address; mac = net.mac; break;
             }
         }
     }
+    
     const payload = JSON.stringify({ local_ip: internalIp, external_ip: await getFritzBoxIP(), mac: mac });
     client.publish('home/network/ip_log', payload);
-    console.log(`📡 [${name}] Daten gesendet.`);
+    
+    const time = new Date().toLocaleTimeString('de-DE');
+    console.log(`📡 [${time}] [${name}] Daten gesendet: ${payload}`);
 }
 
 function publishMqttDiscovery(client) {
@@ -114,7 +118,7 @@ function publishMqttDiscovery(client) {
     });
 }
 
-// Timer starten
+// 4. Timer starten
 setTimeout(() => {
     publishMqttDiscovery(internalClient);
     sendNetworkInfo(internalClient, 'Interner Broker');
@@ -125,4 +129,4 @@ setTimeout(() => {
         sendNetworkInfo(externalClient, 'Externer Broker');
         setInterval(() => sendNetworkInfo(externalClient, 'Externer Broker'), Math.max(1, config.external_interval) * 60 * 1000);
     }
-}, 5000); // 5 Sek Puffer zum Verbinden
+}, 5000);
