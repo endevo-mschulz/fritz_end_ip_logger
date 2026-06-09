@@ -1,0 +1,31 @@
+name: "Fritz! END IP-Logger"
+version: "0.1.1"
+slug: "fritz_end_ip_logger"
+description: "IP Logging mit dedizierter Authentifizierung für internen und externen MQTT-Broker"
+arch:
+  - aarch64
+boot: "auto"
+init: false
+options:
+  fritz_ip: "192.168.178.1"
+  internal_mqtt_host: "mqtt://core-mosquitto:1883"
+  internal_mqtt_user: ""
+  internal_mqtt_pass: ""
+  internal_interval: 1
+  use_external_mqtt: false
+  external_mqtt_host: ""
+  external_mqtt_user: ""
+  external_mqtt_pass: ""
+  external_interval: 5
+schema:
+  fritz_ip: str
+  internal_mqtt_host: str
+  internal_mqtt_user: str
+  internal_mqtt_pass: password
+  internal_interval: int
+  use_external_mqtt: bool
+  external_mqtt_host: str?
+  external_mqtt_user: str?
+  external_mqtt_pass: password?
+  external_interval: int
+host_network: true

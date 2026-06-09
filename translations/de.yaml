@@ -1,0 +1,31 @@
+configuration:
+  fritz_ip:
+    name: "IP-Adresse der Fritz!Box"
+    description: "Die lokale IP-Adresse deiner Fritz!Box."
+  internal_mqtt_host:
+    name: "Interner MQTT-Broker Host"
+    description: "Adresse des internen Brokers (z.B. mqtt://core-mosquitto:1883)."
+  internal_mqtt_user:
+    name: "Interner MQTT-Benutzer"
+    description: "Benutzername für den internen Broker."
+  internal_mqtt_pass:
+    name: "Internes MQTT-Passwort"
+    description: "Passwort für den internen Broker."
+  internal_interval:
+    name: "Internes Abfrageintervall (Minuten)"
+    description: "Wie oft an den internen Broker gesendet werden soll."
+  use_external_mqtt:
+    name: "Zusätzlichen externen Broker nutzen?"
+    description: "Aktivieren, um einen externen Broker zu verwenden."
+  external_mqtt_host:
+    name: "Externer MQTT-Broker Host"
+    description: "Adresse des externen Brokers."
+  external_mqtt_user:
+    name: "Externer MQTT-Benutzer"
+    description: "Benutzername für den externen Broker."
+  external_mqtt_pass:
+    name: "Externes MQTT-Passwort"
+    description: "Passwort für den externen Broker."
+  external_interval:
+    name: "Externes Abfrageintervall (Minuten)"
+    description: "Wie oft an den externen Broker gesendet werden soll."
